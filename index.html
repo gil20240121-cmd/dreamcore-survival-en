@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#9db9a8" />
+    <meta name="description" content="The Eighth Dream — a dreamcore browser adventure and survival simulation." />
+    <title>The Eighth Dream | Dreamcore Survival Adventure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="lang-en">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <main id="app">
+      <section class="screen landing is-active" id="landing" aria-labelledby="game-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <header class="topline">
+          <div class="recording"><i></i> REC · DREAM_08</div>
+          <div class="timestamp" id="clock">1999.08.32&nbsp;&nbsp;04:13</div>
+        </header>
+
+        <div class="landing-copy">
+          <p class="eyebrow">LIMINAL SURVIVAL ARCHIVE / CASE 08</p>
+          <h1 id="game-title"><span>THE EIGHTH</span><strong>DREAM</strong></h1>
+          <p class="subtitle">Find the lit door before you wake.</p>
+          <p class="warning">Do not trust the voice in the hallway.<br />It never knows what day it is.</p>
+
+          <div class="landing-actions">
+            <button class="primary-btn" id="start-btn">
+              <span class="play-mark">▶</span>
+              <span><b>ENTER THE DREAM</b><small>ESTIMATED WAKE TIME · 27 MIN</small></span>
+            </button>
+            <button class="ghost-btn" id="continue-btn" hidden>RESUME LAST DREAM</button>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Utilities">
+          <button data-modal="archive"><span>⌁</span> DREAM ARCHIVE</button>
+          <button id="sound-btn"><span>◖</span> AMBIENCE: OFF</button>
+          <button data-modal="guide"><span>?</span> SURVIVAL RULES</button>
+          <button data-modal="about"><span>○</span> ABOUT RECORD</button>
+        </nav>
+
+        <footer class="landing-footer">
+          <span>THIS DREAM LEAVES A LOCAL TRACE</span>
+          <span>v0.8.32 / SIGNAL UNSTABLE</span>
+        </footer>
+      </section>
+
+      <section class="screen story-screen" id="story" aria-labelledby="story-heading">
+        <div class="story-photo" aria-hidden="true"></div>
+        <button class="corner-back" data-go="landing">← BACK TO SHORE</button>
+        <article class="story-sheet">
+          <div class="story-date">AUGUST 32, 1999　DAY EIGHT　WEATHER: INDOOR DRIZZLE</div>
+          <h2 id="story-heading">You wake beside the pool again.</h2>
+          <div class="story-text">
+            <p>The tiles are warm. Water reaches your ankles. Beyond the pool, grass runs all the way to the horizon. A single door stands in the middle of it—the light behind it is the same color as your childhood bedroom.</p>
+            <p>The school intercom repeats your name, getting one letter wrong each time. Inside your bag is a water-warped timetable. Only the final lesson remains:</p>
+            <blockquote>“Before sunrise, remember why you came here.”</blockquote>
+            <p>The feeling is familiar. This is not your first time here.</p>
+          </div>
+          <button class="primary-btn compact" id="to-loadout"><span>PACK WHAT YOU CAN CARRY</span><b>→</b></button>
+          <div class="tape-counter">PLAY　00:08:32 / 00:27:00</div>
+        </article>
+      </section>
+
+      <section class="screen loadout-screen" id="loadout" aria-labelledby="loadout-heading">
+        <header class="game-header">
+          <div class="brand-mini">THE EIGHTH DREAM <small>/ PREPARATION ROOM</small></div>
+          <div class="resource-pills">
+            <span>MEMORY COINS <b id="coin-count">12</b></span>
+            <span>WEIGHT <b id="weight-count">0</b> / 8kg</span>
+          </div>
+        </header>
+
+        <div class="loadout-layout">
+          <aside class="loadout-note">
+            <p class="eyebrow">BEFORE YOU CROSS</p>
+            <h2 id="loadout-heading">What you carry is what you forget.</h2>
+            <p>These objects may not be real, but they will affect your warmth, memory, signal, and ability to stay awake.</p>
+            <div class="paper-note">NOTE: Red objects usually know where the exit is.</div>
+          </aside>
+
+          <div class="inventory-panel">
+            <div class="category-row" role="tablist" aria-label="Supply categories">
+              <button class="is-active" data-filter="all">ALL</button>
+              <button data-filter="memory">MEMORY MEDIA</button>
+              <button data-filter="survival">SURVIVAL GEAR</button>
+              <button data-filter="strange">UNIDENTIFIED</button>
+            </div>
+            <div class="item-grid" id="item-grid"></div>
+          </div>
+        </div>
+
+        <div class="loadout-bar">
+          <button class="text-btn" data-go="story">← RETURN TO THE LAST MEMORY</button>
+          <div class="selected-summary" id="selected-summary">YOUR BAG IS STILL EMPTY</div>
+          <button class="primary-btn compact" id="depart-btn"><span>LEAVE LIKE THIS</span><b>▶</b></button>
+        </div>
+      </section>
+
+      <section class="screen game-screen" id="game" aria-labelledby="scene-title">
+        <div class="game-scene-bg" id="scene-bg" aria-hidden="true"></div>
+        <header class="game-hud">
+          <div class="location">
+            <p>NODE <span id="node-number">01</span> / 05</p>
+            <h2 id="location-name">The Pool Without Water</h2>
+          </div>
+          <div class="vitals" aria-label="Survival status">
+            <div class="vital" data-stat="awake"><span>AWAKE</span><div><i></i></div><b>82</b></div>
+            <div class="vital" data-stat="warmth"><span>WARMTH</span><div><i></i></div><b>76</b></div>
+            <div class="vital" data-stat="memory"><span>MEMORY</span><div><i></i></div><b>64</b></div>
+            <div class="vital" data-stat="signal"><span>SIGNAL</span><div><i></i></div><b>48</b></div>
+          </div>
+          <button class="pack-btn" id="pack-btn" aria-label="Open backpack">▣<span id="pack-count">0</span></button>
+        </header>
+
+        <div class="event-layout">
+          <div class="scene-label"><span>04:13</span><p id="weather-label">INDOOR DRIZZLE / DEPTH 14cm</p></div>
+          <article class="event-card">
+            <div class="card-index">OBSERVATION <span id="event-index">001</span></div>
+            <h1 id="scene-title">The intercom is calling your name</h1>
+            <p id="scene-copy">Your homeroom teacher speaks through the ceiling. School is over, she says. Every student must leave through the deep end. But you remember this school never had a pool.</p>
+            <div class="choices" id="choices"></div>
+            <p class="choice-hint">THE DREAM REMEMBERS EVERY DECISION.</p>
+          </article>
+        </div>
+
+        <div class="progress-track" id="progress-track" aria-label="Dream progress"></div>
+      </section>
+
+      <section class="screen ending-screen" id="ending" aria-labelledby="ending-title">
+        <div class="ending-door" aria-hidden="true"><div></div></div>
+        <div class="ending-copy">
+          <p class="eyebrow">DREAM RECORD COMPLETE</p>
+          <h1 id="ending-title">Beyond the door,<br />you hear the morning bell.</h1>
+          <p id="ending-text">You do not wake completely. This time, the door stays slightly open.</p>
+          <div class="ending-stats" id="ending-stats"></div>
+          <button class="primary-btn" id="restart-btn"><span class="play-mark">↻</span><span><b>DREAM AGAIN</b><small>MEMORY WILL HAPPEN DIFFERENTLY</small></span></button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="modal">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </dialog>
+
+    <aside class="pack-drawer" id="pack-drawer" aria-hidden="true">
+      <button class="drawer-close" aria-label="Close backpack">×</button>
+      <p class="eyebrow">WHAT YOU CARRIED IN</p>
+      <h2>YOUR BELONGINGS</h2>
+      <div id="pack-items"></div>
+      <p class="drawer-note">SOME THINGS CHANGE THEIR PURPOSE IN DREAMS.</p>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app-en.js"></script>
+  </body>
+</html>
